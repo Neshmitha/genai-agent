@@ -49,7 +49,7 @@ class ExtractionState(BaseModel):
 
 
 class ProcessFileWorkflow(Workflow):
-    """Extract structured data from a document and save it for review."""
+    """Extract findings, methodology, and citations from research papers."""
 
     @step()
     async def start_extraction(
@@ -65,11 +65,11 @@ class ProcessFileWorkflow(Workflow):
                 config_file="configs/config.json",
                 path_selector="extract",
                 label="Extraction Settings",
-                description="Configuration for document extraction quality and features",
+                description="Schema and settings for extracting methodology, findings, and citations from research papers",
             ),
         ],
     ) -> ExtractJobStartedEvent:
-        """Start extraction job for the document."""
+        """Start extraction job for the research paper."""
         file_id = event.file_id
         logger.info(f"Running file {file_id}")
 
@@ -130,11 +130,11 @@ class ProcessFileWorkflow(Workflow):
                 config_file="configs/config.json",
                 path_selector="extract",
                 label="Extraction Settings",
-                description="Configuration for document extraction quality and features",
+                description="Schema and settings for extracting methodology, findings, and citations from research papers",
             ),
         ],
     ) -> StopEvent:
-        """Wait for extraction to complete, validate results, and save for review."""
+        """Complete extraction and save research paper data for review."""
         state = await ctx.store.get_state()
         if state.extract_job_id is None:
             raise ValueError("Job ID cannot be null when waiting for its completion")

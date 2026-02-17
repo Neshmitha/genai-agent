@@ -17,7 +17,7 @@ class MetadataResponse(StopEvent):
 
 
 class MetadataWorkflow(Workflow):
-    """Provide extraction schema and configuration to the workflow editor."""
+    """Provide research paper extraction schema to the workflow editor."""
 
     @step
     async def get_metadata(
@@ -28,8 +28,8 @@ class MetadataWorkflow(Workflow):
             ResourceConfig(
                 config_file="configs/config.json",
                 path_selector="extract.json_schema",
-                label="Extraction Schema",
-                description="JSON Schema defining the fields to extract from documents",
+                label="Research Paper Schema",
+                description="Schema defining methodology, findings, and citations to extract from research papers",
             ),
         ],
     ) -> MetadataResponse:

@@ -3,25 +3,119 @@
     "json_schema": {
       "type": "object",
       "properties": {
-        "document_type": {
-          "type": "string",
-          "description": "An overarching category for the type of document (e.g. invoice, purchase order, etc.)"
+        "title": {
+          "type": ["string", "null"],
+          "description": "The title of the research paper"
         },
-        "summary": {
-          "type": "string",
-          "description": "A 2-3 sentence summary describing the content of the document"
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Full name of the author"
+              },
+              "affiliation": {
+                "type": ["string", "null"],
+                "description": "Institution or organization the author is affiliated with"
+              }
+            },
+            "required": ["name", "affiliation"]
+          },
+          "description": "List of authors who contributed to the research paper"
         },
-        "key_points": {
+        "abstract": {
+          "type": ["string", "null"],
+          "description": "The abstract or summary of the research paper"
+        },
+        "methodology": {
+          "type": "object",
+          "properties": {
+            "research_design": {
+              "type": ["string", "null"],
+              "description": "The overall research design or approach (e.g., experimental, observational, qualitative, quantitative, mixed methods)"
+            },
+            "data_collection": {
+              "type": ["string", "null"],
+              "description": "How data was collected (e.g., surveys, interviews, experiments, secondary data analysis)"
+            },
+            "sample_description": {
+              "type": ["string", "null"],
+              "description": "Description of the study sample or participants, including size and selection criteria"
+            },
+            "analysis_methods": {
+              "type": ["string", "null"],
+              "description": "Statistical or analytical methods used to analyze the data"
+            },
+            "tools_and_materials": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Software, instruments, or materials used in the research"
+            }
+          },
+          "required": ["research_design", "data_collection", "sample_description", "analysis_methods", "tools_and_materials"],
+          "description": "The methodology section describing how the research was conducted"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "finding": {
+                "type": "string",
+                "description": "A specific finding or result from the research"
+              },
+              "evidence": {
+                "type": ["string", "null"],
+                "description": "Supporting evidence such as statistics, data, or observations"
+              },
+              "significance": {
+                "type": ["string", "null"],
+                "description": "The importance or implications of this finding"
+              }
+            },
+            "required": ["finding", "evidence", "significance"]
+          },
+          "description": "Key findings, results, and conclusions from the research"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authors": {
+                "type": ["string", "null"],
+                "description": "Author(s) of the cited work"
+              },
+              "title": {
+                "type": ["string", "null"],
+                "description": "Title of the cited work"
+              },
+              "year": {
+                "type": ["string", "null"],
+                "description": "Publication year"
+              },
+              "source": {
+                "type": ["string", "null"],
+                "description": "Journal, conference, publisher, or other source"
+              }
+            },
+            "required": ["authors", "title", "year", "source"]
+          },
+          "description": "References and citations from the paper's bibliography"
+        },
+        "keywords": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "A list of key points or insights from the document"
+          "description": "Keywords or key terms associated with the research"
         }
       },
-      "required": ["document_type", "summary", "key_points"]
+      "required": ["title", "authors", "abstract", "methodology", "findings", "citations", "keywords"]
     },
     "settings": {
       "extraction_mode": "PREMIUM",
-      "system_prompt": null,
+      "system_prompt": "You are extracting information from academic research papers. Focus on accurately capturing the methodology, key findings with supporting evidence, and complete citation information from the references section.",
       "citation_bbox": true,
       "use_reasoning": false,
       "cite_sources": true,
